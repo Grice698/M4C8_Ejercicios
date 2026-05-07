@@ -1,0 +1,153 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #252525;
+    color: white;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* ÍNDICE FIJO */
+
+.indice {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    background: #111;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.indice-titulo a {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 20px;
+    text-decoration: none;
+}
+
+.indice-titulo a:hover {
+    text-decoration: underline;
+}
+
+.descripcion {
+    font-size: 14px;
+    opacity: 80%;
+    margin-bottom: 10px;
+}
+
+.indice-item a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+
+.apartados {
+    overflow-y: auto;
+    flex: 20;
+}
+
+/* Hover */
+
+.indice-item a:hover {
+    background: #333;
+    box-shadow: 0 0 8px #00bcd4;
+    transform: translateX(5px);
+}
+
+
+.contenido {
+    margin-left: 290px;
+    padding: 20px;
+}
+
+.contenido a{
+    color: white;
+    font-weight: bold;
+    animation: reverse;
+    cursor: pointer;
+}
+
+
+.bloque {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #252525;
+}
+
+/* BOTÓN TÍTULOS */
+
+.titulo {
+    width: 100%;
+    text-align: left;
+    background: #2a2a2a;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    user-select: none;
+}
+
+.titulo:hover {
+    background: #3a3a3a;
+}
+
+/* RESPUESTAS */
+
+.respuesta {
+    display: none;
+}
+
+.respuesta p {
+    padding: 15px;
+    margin-left: 20px;
+    font-size: 16px;
+    line-height: 25px;
+    
+}
+
+.respuesta h3, h4, h5 {
+    margin-left: 20px;
+}
+
+.respuesta li {
+    margin-left: 50px;
+}
+
+.respuesta code {
+    background-color: #050904;
+    font-size: 14px;
+}
+
+.respuesta a {
+    text-decoration: underline;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.respuesta img {
+    margin-left: 50px;
+}
+
+/* CÓDIGO */
+
+.codigo pre {
+    font-family: Consolas, Courier, monospace;
+    font-size: 13px;
+    background: #050904;
+    padding: 10px;
+    margin-left: 20px;
+    word-break: break-word;
+    margin-top: 10px;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}

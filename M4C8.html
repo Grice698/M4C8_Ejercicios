@@ -1,0 +1,1559 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Documentación JS M4C8</title> 
+    <link rel="stylesheet" href="styles/M4C8_STYLES.CSS">
+</head>
+<body>
+
+<!-- ÍNDICE FIJO -->
+<div class="indice">
+    <div class="top">
+        <h1 class="indice-titulo">
+            <a href="#top">Checkpoint 8</a>
+        </h1>
+    </div>
+
+    <div class="descripcion">
+        <p>Esta página tiene como objetivo almacenar la documentación relacionada a Javascript que se nos ha asignado con el octavo checkpoint del programa Full Stack de Bottega University.
+    <br></br>
+    Junto con información y enlaces adicionales para ampliar conceptos, el objetivo es generar una documentación completa que ayude a quienes acaban de introducirse en el mundo de la programación. <br>
+    <br>
+    Además, en la parte final de esta página, veremos un ejercicio práctico de Javascript que evaluará si se ha comprendido parte del temario. ¡Vamos a ello!</p>
+        </br>
+    </div>
+
+    <div class="apartados">
+        <div class="indice-item"><a href="#q1">Bucles en JS</a></div>
+        <div class="indice-item"><a href="#q2">const / let / var</a></div>
+        <div class="indice-item"><a href="#q3">Funciones flecha</a></div>
+        <div class="indice-item"><a href="#q4">Deconstrucción</a></div>
+        <div class="indice-item"><a href="#q5">Spread</a></div>
+        <div class="indice-item"><a href="#q6">POO</a></div>
+        <div class="indice-item"><a href="#q7">Promesas</a></div>
+        <div class="indice-item"><a href="#q8">Async / Await</a></div>
+        <div class="indice-item"><a href="#q9">Ejercicio práctico</a></div>
+    </div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="contenido">
+
+    <!-- BLOQUES PREGUNTAS -->
+    <div id="q1" class="bloque">
+        <h2 class="titulo">¿Qué tipos de bucles hay en JS?</h2>
+        <div class="respuesta">
+            <p>
+                En JavaScript, los bucles se utilizan para realizar tareas repetitivas en función de una condición. Estos son especialmente útiles para tareas específicas, y que no tengamos que realizar el mismo código varias veces de forma manual. Como con los condicionales if, en los bucles se evalúa una serie de condiciones para saber si repetir el bucle o finalizarlo. Estas condiciones suelen devolver verdadero o falso. Un bucle continuará ejecutándose hasta que la condición definida devuelva falso, aunque esta condición puede variar dependiendo del bucle y especificaciones que queramos implementar.
+                <img src="https://lenguajejs.com/fundamentos/introduccion/conceptos-previos/bucles-iteraciones.png" alt="bucles">
+                
+                <br>Imagina que tienes una lista de animales de un zoológico y quieres mostrar cada uno en pantalla. 
+                Podrías escribir esto: </br>
+            </p>
+
+            
+            <div class="codigo">
+                <pre><code>
+                    const animales = [
+                        "rinoceronte", 
+                        "elefante", 
+                        "jirafa", 
+                        "tigre"
+                    ];
+
+                    console.log(animales [0]);
+                    console.log(animales [1]);
+                    console.log(animales [2]);
+                    console.log(animales [3]);
+                </code></pre>
+               
+            </div>
+           
+            <p>
+                Esta fórmula funciona pero no es una buena práctica de programación, ya que tiene varios problemas:
+                <li>Si la lista tiene 100 animales, tendrías que escribir 100 líneas. </li></br>
+                <li>Si agregas o eliminas animales, debes modificar el código manualmente. </li> </br>
+                <li>Es difícil de mantener por lo general. </li>
+                <p>Aquí es donde aparecerían los bucles. Existen muchas formas de realizar bucles, pero ya que acabamos de iniciarnos en estos conceptos vamos a ver los más básicos. 
+                Realizar estos bucles es muy similar en otros lenguajes de programación como Python:
+                </p>
+
+                <h3>Bucles for:</h3> 
+                <p>Los bucles for son unos de los más utilizados y especialmente útiles cuando necesitamos controlar el índice de una serie de elementos, 
+                    queremos avanzar de cierta manera en ellos o simplemente necesitamos saber la posición de un elemento. 
+                    Veamos su estructura con el siguiente ejemplo: </p>
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    const animales = [
+                        "rinoceronte", 
+                        "elefante",
+                        "jirafa",
+                        "tigre"
+                    ];
+
+                    for (let i = 0; i < animales.length; i++) {
+                        console.log(animales [i]);
+                    }
+
+                </code></pre>
+            </div>
+
+            <p>
+                Esta manera de declarar bucles puede parecer algo críptica pero en la práctica funciona muy bien ya que dentro del paréntesis escribimos el inicio del bucle, la condición y el incremento antes que nada y en la misma línea, y eso nos permite recordar estos tres pasos fundamentales. </br> 
+                    
+                <br>La primera parte, <code>let i = 0</code> , crea una variable que se usará como contador. Empieza en 0 porque coincide con el primer índice del array. la i no significa nada especial por sí misma, es solo un nombre de variable. Se usa por convención y viene de la palabra “index” (índice), pero podrías llamarla como quisieras.</br>
+                    
+                <br>La segunda parte, <code>i < animales.length</code>, es la condición. El bucle seguirá ejecutándose mientras esta condición sea verdadera. En este caso, mientras <code>i</code> sea menor que 4 (porque el array tiene longitud 4).</br>
+                    
+                <br>La tercera parte, <code>i++</code>, hace que en cada vuelta del bucle el valor de <code>i</code> aumente en 1.</br>
+                    
+                <br>Lo siguiente es poner llaves y usar <code>console.log animales</code>. Recuerda que podemos obtener el elemento mediante su índice, y en este caso, <code>i</code>, como empieza en 0, representa el índice.</br>
+                    
+                <br>Si lo piensas paso a paso, el proceso es este:</br>
+            </p>
+
+
+             <div class="codigo">
+                <pre><code>
+                // Primera vuelta: i vale 0, se imprime animales [0] → "rinoceronte"
+                // Segunda vuelta: i vale 1, se imprime animales [1] → "elefante"
+                // Tercera vuelta: i vale 2, se imprime animales [2] → "jirafa"
+                // Cuarta vuelta: i vale 3, se imprime animales [3] → "tigre"
+                // Quinta vuelta: i vale 4, pero ya no cumple la condición (4 < 4 es falso), así que el bucle se detiene
+                </code></pre>
+            </div>
+
+            <p>
+                Aquí aparece uno de los conceptos más importantes: el bucle no llega hasta 4 porque el último índice es 3. 
+                La longitud del array siempre es uno más que el último índice. Por eso la condición correcta es “menor que length”, no menor o igual.
+            </p>
+        
+            <h4><br>Iterar sobre objetos en JS</h4>
+            <p>
+                Para poder iterar sobre un objeto en JS, es necesario obtener un array con las llaves mediante <code>Object.keys()</code> y determinar su longitud con length. 
+                Una vez conseguido el array, podremos usar un bucle for. 
+                Aquí pondré un caso de un objeto con pares de clave-valor, como un alumno con sus notas en cada asignatura respectiva. 
+                También usaremos interpolación de texto (sustitución dinámica de texto) para que el resultado sea más interesante. 
+                En JS se utiliza la tilde inversa y el símbolo del dólar (`${variable u objeto}`).
+
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    const notasAlumno = {
+                        Matemáticas: 3,
+                        Lengua: 8,
+                        Historia: 5,
+                        Inglés: 6
+                    }
+
+                    const asignaturas = Object.keys(notasAlumno);
+
+                    for (let i = 0; i < asignaturas.length; i++) {
+
+                        const asignatura = asignaturas[i];
+
+                     const nota = notasAlumno[asignatura];
+
+                        console.log(`En ${asignatura} la nota es un ${nota}`);
+                    }
+                    
+                    //En Matemáticas la nota es un 3
+                    //En Lengua la nota es un 8
+                    //En Historia la nota es un 5
+                    //En Inglés la nota es un 6
+                </code></pre>
+            </div>
+
+            
+            <h3><br>Bucles while:</h3>
+            <p>El bucle while funciona evaluando una condición antes de ejecutar el código. Si la condición es verdadera (true), el código se ejecuta; 
+                si no, no se ejecuta nunca y el control pasa a la condición que sigue al bucle. El <code>while</code> estaría dentro del tipo de bucles cuyas iteraciones no están definidas. 
+                Esto quiere decir que no se conoce de antemano el número exacto de iteraciones que debe realizar un bucle. </br>
+                <br>Las opciones principales para bucles con iteraciones no definidas son <code>while</code>, <code>do...while</code> y el uso de <code>break</code> dentro de un bucle <code>for</code>.
+                Es necesario declarar el contador fuera del bucle y actualizarlo manualmente dentro (por ejemplo, con i++). 
+                Si no se actualiza, se produce un bucle infinito. Los bucles <code>while</code> no tienen la misma estructura que un bucle <code>for</code> , ni siquiera que un bucle <code>for</code> tradicional 
+                donde se puede colocar la variable dentro de la propia expresión de la función. </br>
+                <br>Para ejecutar varias instrucciones, debemos utilizar una declaración de bloque mediante llaves { } para agruparlas:
+            </p>
+
+
+            <div class="codigo">
+                <pre><code>
+                    const animales = [
+                        "rinoceronte", 
+                        "elefante",
+                        "jirafa",
+                        "tigre"
+                    ];
+
+                    let i = 0;
+                    while (i < animales.length) {
+                        console.log(animales[i]);
+                        i++;
+                    }
+
+                    //  rinoceronte
+                        elefante
+                        jirafa
+                        tigre
+                </code></pre>
+            </div>
+
+            <h3>Bucles For...in:</h3>
+            
+            <p>
+                El funcionamiento de los bucles <code>for…in</code> es sencillo: se declara un iterador con el nombre del array en plural, como por ejemplo <code>animales</code>. 
+                La convención habitual es usar un iterador singular para cada array. Por ejemplo, <code>for animal in animales</code>. 
+                Luego, se muestra el índice en la consola: <code>animales</code> (<code>animal</code> no representa el valor, sino el índice):
+
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                const animales = [
+                    'rinoceronte',
+                    'caballo',
+                    'elefante',
+                    'jirafa'
+                ];
+
+                for (animal in animales) {
+                    console.log(animal);
+                    console.log(animales[animal]);
+                }
+
+                // "rinoceronte" 
+                    "0" 
+                    "caballo"
+                    "1" 
+                    "elefante" 
+                    "2" 
+                    "jirafa" 
+                    "3" 
+                    "Springer" 
+
+                </code></pre>
+            </div>
+
+            <p>
+                Esto es muy similar a nuestro bucle <code>for</code> original. La única diferencia es que no tenemos que añadir nuestras propias condiciones. 
+                Tampoco necesitamos un incrementador, ya que <code>for-in</code> se encarga automáticamente de eso, pues detecta que solo iteraremos sobre la cantidad de elementos que contiene la colección.
+
+                Pero hay un detalle importante: la variable animal no contiene el valor, contiene el índice. Es decir, internamente hace algo equivalente a:
+            </p>
+            <div class="codigo"> 
+            <pre><code>
+                animal = "0" 
+                animal = "1" 
+                animal = "2" 
+                animal = "3" 
+            </code></pre>
+            </div>
+            
+            <p> Por eso necesitas usar <code>animales[animal]</code> para acceder al valor real.
+                Este tipo de bucle puede ser confuso al principio porque el nombre de la variable sugiere que contiene el valor, pero no es así. 
+                En arrays, normalmente no es la mejor opción precisamente por eso.
+            </p>
+
+            <h3><br>Bucles forEach: </h3>
+            <p>Cuando trabajemos con arrays podemos usar el método <code>forEach</code>, que nos permite hacer algo parecido al bucle for tradicional: 
+                recorrer un array elemento por elemento. Con <code>forEach</code>, no hace falta cambiar manualmente la posición utilizando <code>i++</code> ya que JavaScript lo hace automáticamente. 
+                La sintaxis de <code>forEach</code> se basa en meter dentro de nuestro método una expresión de función que acepta como argumento la llave sobre la que está iterando. 
+                Usaremos la variable de animales anterior:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+
+                animales.forEach(function(animal) {
+                    console.log(animal);
+                });
+                
+                //  rinoceronte
+                    caballo
+                    elefante
+                    jirafa
+                </code></pre>
+            </div>
+
+            <p>
+                Aquí, <code>animals.forEach(…)</code> recorre el array animales. <code>function(animal)</code> crea una función que se ejecutará una vez por cada elemento del array, es decir, 4 veces. 
+                En cuando a <code>animal</code>, se trata de una variable temporal asignada automáticamente por javascript. 
+            </p>
+
+            <h3><br>Bucles do...while:</h3> 
+            <p>
+                El bucle <code>do...while</code> es similar al bucle while, pero con una diferencia clave en la sintaxis: primero ejecuta el código y después evalúa la condición. 
+                Esto garantiza que el bloque de código se ejecute al menos una vez, aunque la condición sea falsa desde el inicio. 
+                En los bucles <code>do while</code> temenos que declarar la variable fuera. 
+                Esto significa que tendremos acceso a ella incluso después, algo que puede o no ser deseable. A partir de la variable de animales, continuemos:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    let i = 0; 
+                    do {
+                        console.log(animales[i])
+                        i++;
+                    } while (i < animales.length)
+
+                 // rinoceronte
+                    caballo
+                    elefante
+                    jirafa
+                </code></pre>
+            </div>
+
+            <p>
+                Si por ejemplo estableciésemos: <code>i = 21</code>, solo se imprimiría "undefined". Si hubiéramos hecho lo mismo con el bucle while, no se habría impreso nada. 
+                La principal diferencia radica en que un bucle while realiza primero la comprobación condicional, mientras que un bucle do-while siempre se ejecuta al menos una vez.
+                
+                <h4>Relacionadas con los bucles también podemos encontrar:</h4></span>
+            
+                <li> <code>label</code>: se utiliza para marcar una posición en el código. Junto con las sentencias break y continue sirve para especificar qué bucle debe verse afectado.</li>
+
+                <li><code>break</code>: se usa para salir antes de un bucle. Es decir, el bucle se termina y el programa continúa con la siguiente sentencia después del bucle.</li>
+
+                <li><code>continue</code>: se salta la iteración actual de un bucle y continuar con la siguiente.</li>  
+            
+                <p>Para información adicional sobre los bucles, haz click <a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Loops_and_iteration" target="_blank" >aquí</a>. 
+                Si os interesan los conceptos de break o continue, mirad <a href="https://youtu.be/iGo1Syv4YuM" target="_blank">aquí</a>.</p>
+            </p>
+        </div>
+    </div>    
+    
+
+    <div id="q2" class="bloque">
+        <h2 class="titulo">¿Cuáles son las diferencias entre const, let y var?</h2>
+        <div class="respuesta">
+            <p>
+                Una de las características que llegaron con las nuevas versiones de Javascript es la adición de let y const, que se pueden utilizar para la declaración de variables. 
+                La pregunta es, ¿qué las hace diferentes de var? </br>
+                <br><img height=50% src="https://i.redd.it/w68utflmn1v71.png" alt="diferencias_var_let_const"> </br>
+
+                <br> Durante muchos años, JavaScript era un lenguaje bastante limitado. Se usaba principalmente en el navegador y tenía formas muy básicas de trabajar. 
+                En este cuadro, vemos en lo que se diferenciaba de las nuevas declaraciones de variables. 
+                Ahondemos más con un ejemplo:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    var name = "Juan";
+                </code></pre>
+            
+                <p>Las declaraciones con <code>var</code> se pueden reasignar, y cuando se declaran fuera de una función, se pueden usar en toda la ventana. 
+                A esto se le llama <b>ámbito global.</b></p>
+
+                <pre><code>
+                    var saludo = "Hola! ";
+                    
+                    function nuevaFuncion() {
+                        var hola = "hola";
+                    }
+                </code></pre>
+            </div>
+
+            <p>
+                Cuando se declaran dentro de una función, deben llamarse para poder usarse. En estos casos <code>var</code> es de ámbito local. 
+                Durante mucho tiempo, esta era la única forma de declarar variables. El problema es que var tiene un comportamiento demasiado 
+                global y flexible, lo que provocaba errores difíciles de detectar. 
+                Estos errores principalmente permitían que se pudiesen sobreescribir las variables sin control al tener el mismo nombre, por lo tanto
+                se 'escapaban' de bloques de código sin que el programador se diese cuenta. Por este motivo, se implementaron <code>let</code> y <code>const</code> como nuevas formas de declarar variables.
+
+            </p>
+
+            <br><h3>Variables let:</h3>
+            
+            <p>
+                <b>Let</b> es un método más preferido para la declaración de variables ya que tiene <b>un ámbito de bloque</b>, es decir, un trozo de código delimitado por llaves {}.  En estos casos, 
+                <code>let</code> solo está disponible dentro del bloque de código donde se creó y permite cambiar el valor interno de esa variable:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    let x = 1;
+                    {
+                        let x = 2;
+                    }
+                    console.log(x); // 1
+                    
+                    // La condición x = 2 tiene un alcance limitado al bloque en el que fue definida.
+                </code></pre>
+
+            </div>   
+                
+            <p>
+                Esto nos lleva al factor de que <code>let</code> no se puede usar dentro del mismo ámbito, lo que significa que no se puede reasignar a una variable una vez que se le haya asignado una 
+                (nos devolverá un error):
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    let saludar = " Hola";
+                    let saludar = "Hola a ti también"; 
+                    
+                    // error: Identifier 'saludar' has already been declared
+                </code></pre>
+            </div>
+
+            <p>
+                 Al igual que con <code>var</code>, las declaraciones de <code>let</code> y <code>const</code> se elevan al principio del código. 
+                 Aún así, a diferencia de <code>var</code>, que se inicializa como <code>undefined</code>, la palabra clave <code>let</code> 
+                 (o <code>const</code>) no se inicializa y arrojarán un error si se intenta usarlas antes de su declaración.
+            </p>
+
+            <br><h3>Variables const:</h3>
+            
+            <p>
+                Las variables declaradas con <code>const</code> mantienen su valor constante. Al igual que con <code>let</code>, las variables <code>const</code> solo se pueden usar dentro del ámbito para el que fueron declaradas. 
+                No se pueden actualizar ni redeclarar. Sin embargo las variables con <code>let</code> sí se pueden modificar, pero no redeclarar.
+
+                <br>Let y const introducen el concepto de la <b>zona muerta temporal</b> (temporal dead zone). Eso significa que la variable existe desde el inicio del bloque, pero no se inicializa automáticamente como lo hace <code>var</code> y evita la reasignación.
+
+                En cuanto a <b>objetos</b> declarados con <code>const</code>, el comportamiento es algo diferente. Mientras que un objeto <code>const</code> no se puede actualizar, las propiedades de este objeto sí se pueden actualizar.
+            </p>
+            
+            <div class="codigo">
+                <pre><code>
+                    const persona = {
+                        nombre: "Carlos",
+                        edad: 25
+                    };
+                    persona.edad = 26; //aquí estamos modificando una propiedad interna del objeto
+                    persona.ciudad = "Madrid"; // también podemos agregar propiedades adicionales
+
+                    console.log(persona); // { nombre: 'Carlos', edad: 26, ciudad: 'Madrid' }
+                </code></pre>
+            </div>
+
+            <p>
+                Si te interesa seguir leyendo sobre declaración de variables en JavaScript, te recomiendo
+                el siguiente <a href="https://carontestudio.com/blog/cual-es-la-diferencia-entre-var-let-y-const/ " target="_blank">artículo</a>
+            </p>
+
+        </div>
+    </div>
+
+    <div id="q3" class="bloque">
+        <h2 class="titulo">¿Qué es una función de flecha?</h2>
+        <div class="respuesta">
+            <img src="https://edteam-media.s3.amazonaws.com/blogs/original/d7917c74-9eb9-495e-bd1f-2f9a2a6a3895.png" alt="func_flecha">
+
+            <p>
+                <br>
+                Las funciones de flecha son una nueva forma de trabajar en Javascript que llegaron con ES2015, como alternativa a las expresiones de función tradicionales. 
+
+                <br>Tienen algunas diferencias semánticas y limitaciones en su uso: Las funciones flecha no tienen enlaces propios a <code>this</code>, <code>arguments</code> ni <code>super</code>, 
+                y no deben usarse como métodos, no pueden usarse como constructores y llamarlas con <code>new</code> genera un <code>TypeError</code>. </br>
+                
+               <br> Las funciones flecha, como su nombre indica, tienen una 'flecha' para indicar el argumento/argumentos (o su ausencia con paréntesis) que se le pasan a una función. 
+                </br>
+                <br>La estructura es sencilla: parámetros, => y por último, el cuerpo.
+            </p>
+
+            <br><h3>Funciones sin parámetros:</h3>
+            <p>
+               Para comprenderlas mejor, por ejemplo, veamos un sencillo “Hola mundo” sin parámetros. Recordad que cuando la función no tiene parámetros los paréntesis vacíos serán obligatorios: 
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    helloWorld = () => {console.log(“Hello World!”); }
+                    helloWorld();
+                    // Hello World! 
+                </code></pre>
+            </div>
+
+            <p>
+                Esta flecha se escribe con el símbolo igual seguido de un signo mayor que y SIEMPRE debe estar dentro una variable o ejecutarse inmediatamente. Luego se le pasa un bloque de código entre llaves. 
+                El punto y coma se pone justo después del paréntesis. Al final hay que llamar a 'hola mundo' de la misma manera que llamaríamos a una función. 
+            </p>
+
+            <li>
+                Por ahora, pensad en las funciones flecha como funciones anónimas, muy similares a las expresiones de función normales. Pero en lugar de agregar el nombre de la función, usamos paréntesis seguidos de una flecha, 
+                llaves y luego la instrucción que queremos ejecutar. 
+            </li>
+
+            <br><h3>Funciones con un parámetro:</h3>
+            <p>
+               En las funciones con un parámetro, no es necesario escribir los paréntesis. Tampoco es necesario escribir las llaves ya que esto se puede hacer cuando la función es de una sola línea y devuelve un valor. 
+               <b>Si estuviésemos creando una función con más de un parámetro, sí que sería necesario envolverlos entre paréntesis.</b> Por ahora, veamos un desglose de una función tradicional y una función de flecha de 
+               un solo parámetro para entender bien cómo convertirla: 
+            </p>
+            
+            <p> Antes:</p>
+
+            <div class="codigo">
+                <pre><code>
+                    var saludo = function (nombre) {
+                        return 'Hola ' + nombre;
+                    };
+                    console.log( saludo('Ana') ); 
+                    // Hola Ana
+                </code></pre>
+          </div>
+
+            <P>Arrow function:</P>
+            <div class="codigo">
+                <pre><code>
+                    let saludo = nombre => `Hola ${nombre}`;
+                    console.log(saludo('Carlos')); 
+                    // Hola Carlos
+                </code></pre>
+            </div>
+
+            <br><h3>Comportamiento con this:</h3>
+            <p>
+                Como hemos dicho antes, las funciones flecha manejan de forma distinta <code>this</code> ya que no lo tienen, 
+                lo heredan del scope que las envuelve en su lugar, es decir, del ámbito que las rodea. Una arrow function conserva el this del método que la contiene <b>(lo que se conoce como this léxico).</b> 
+                Fíjate en un ejemplo de arrow function usada como callback para un contador:
+
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    const counter = {
+                        count: 0,
+                        start() {
+                            setInterval(() => {
+                                this.count++;
+                                console.log(this.count);
+                            }, 100);
+                        },
+                    };
+
+                    counter.start();
+                    setTimeout(() => clearInterval(), 350);
+                    // Timed out
+                </code></pre>
+            </div>
+
+            <p>
+                En este ejemplo tenemos un objeto llamado counter, por lo que la propiedad, a la que llamaremos count, guardará un número que empieza en 0. 
+                Después, llamamos al método <code>start</code>, y encontramos <code>setInterval</code>, que ejecuta una función repetidamente cada cierto tiempo. 
+                En este caso 100 milisegundos. 
+                De todas formas, la parte más importante es esta: 
+
+            </p>
+            <div class="codigo">
+                <pre><code>
+                    () => { 
+                        this.count++; 
+                    }
+                </code></pre>
+            </div>
+
+            <p>
+                Aquí usamos la arrow function, que como hemos comentado antes, no crean su propio <code>this</code> si no que lo heredan del lugar donde fueron creadas. 
+                <code>start()</code> pertenece a <code>counter</code>, por lo que el valor de <code>this</code> dentro de <code>start</code> será <code>counter</code>. Por esto, <code>this.count++</code> realmente significará <code>counter.count++</code>.
+
+                <br>En resumen, las funciones de flecha proporcionan una sintaxis más concisa para escribir funciones, pero su comportamiento difiere <code>this</code> del de las funciones normales. 
+                Una buena práctica sería usarlas cuando sea apropiado para un código más limpio.
+                
+            </p>
+            <p>Espero que te haya sido útil. Si quieres seguir leyendo al respecto, pulsa en este <a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Functions/Arrow_functions" target="_blank">artículo</a> 
+                o mira este <a href="https://youtu.be/usFFI-Nn9DE" target="_blank">vídeo</a>.</p>
+        </div>
+    </div>
+
+    <div id="q4" class="bloque">
+        <h2 class="titulo">¿Qué es la deconstrucción de variables?</h2>
+        <div class="respuesta">
+            <img src="https://www.wextensible.com/temas/javascript-destructuring/ejemplos/destructuring.png" height="300px" width="400px" alt="desestruct">
+            <p>
+                La deconstrucción de variables (también conocida como asignación de desestructuración) es una forma más sencilla de desempaquetar los valores o propiedades de una variable. 
+                Esto resulta en una forma de sacar valores de arrays u objetos de forma más directa, algo bastante útil en los algoritmos. 
+                Veamos un ejemplo de deconstrucción en varios contextos:
+            </p>
+            <h3>Desestructuración en arrays:</h3>
+           <br> <li> Es frecuentemente utilizada ya que es una forma muy eficiente de obtener elementos de un array y asignarlos a variables</li>
+            <br><li> Se pueden descomponer poniendo [], y dentro de los corchetes introduciendo los nombres que queremos que tengan las variables en las que se descompondrá ese array.</li>
+            <br><li> Su sintaxis es diferente, ya que la definición de valores se hace en el lado izquierdo. 
+                Esto se debe a que decidimos que valores sacar de la variable de origen:
+            </li> </br>
+
+            <div class="codigo">
+                <pre><code>
+                    const x = [1, 2, 3, 4];
+                    const [a, b, c, d] = x;
+                    console.log(a); //1
+                    console.log(b); //2
+                    …
+                </code></pre>
+            </div>
+
+            <p>
+               En este ejemplo, a adquiere el valor de 1 y b obtiene el valor de 2 por su posición 
+               en la lista y como lo deconstruimos.</br>
+            <br> Tal y como hemos visto, es conveniente y adecuado usar la desestructuración cuando se quieren extraer múltiples valores de un array o un objeto 
+               y asignarlos a variables individuales de manera concisa. Esto puede ser útil al al manipular respuestas de API, datos de formularios, o al manipular datos estructurados en general. </br> 
+            </p>
+
+            <h3>Desestructuración de objetos:</h3>
+            <br><li>Lo mismo se puede hacer con las propiedades de un objeto, aunque en este caso debemos usar <code>{}</code> y el mismo nombre de variable que la llave usada para el valor que queramos. 
+                Es muy importante nombrar bien los elementos mientras realizamos un proceso de deconstrucción porque buscará el nombre exacto de las keys.</li>
+            <br><li>Cabe mencionar que podemos usar todo tipo de datos en nuestros objetos, desde strings y números hasta arrays o booleans.</li>
+
+            <div class="codigo">
+                <pre><code>
+                    const family = {
+                        member: "mom",
+                        age: 50
+                    };
+
+                    const {member} = family;
+                    console.log(member); //nos dará family
+                    console.log(age): // nos dará error al no haber definido la edad. 
+                    
+                    //Esto nos hace entender que gracias a la desestructuración, podemos ignorar valores de retorno que quizás no nos interesan.
+                </code></pre>
+            </div>
+
+            <br><h3>Desestructuración compleja:</h3>
+            <p>
+                También es posible desestructurar objetos anidados y cambiar el valor de las variables:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    const obj = { a: 1, b: { c: 2 } };
+                    const { a, b: { c: d } } = obj;
+                </code></pre>
+            </div>
+            <p>
+                El resultado es que a obtiene el valor 1 y b obtiene el valor 2. 
+                <br> Este ejemplo tiene truco ya que no existe una variable llamada c, porque la hemos renombrado a d.</br>
+
+                <br> Si te interesa seguir ampliando tu conocimiento sobre desestructuración, te recomiendo ver este <a href="https://youtu.be/PQinHHCFsVc" target="_blank">vídeo</a>  
+                y leer esta  <a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Operators/Destructuring" target="_blank">página</a> 
+            </p>
+
+        </div>
+    </div>
+
+    <div id="q5" class="bloque">
+        <h2 class="titulo">¿Qué hace el operador de extensión en JS?</h2>
+        <div class="respuesta">
+
+            <p>
+                Los operadores de JavaScript se utilizan para asignar valores, compararlos y realizar operaciones aritméticas, operaciones con cadenas de texto y operaciones de comparación. 
+                Un operador puede manipular un valor u operando determinado. 
+                El operador de extensión, o spread operator (cuyo significado es extender o propagar), es un operador que se activa con <code>...</code> delante del elemento que queramos deconstruir. </br>
+                <br>La idea principal es comprender que muchas veces, trabajando con colecciones de datos, —arrays u objetos— necesitamos manipularlos sin hacerlo manualmente elemento por elemento.
+                Antes de existir este operador, muchas tareas eran más largas, repetitivas y propensas a errores. 
+                El spread operator aparece para simplificar eso. </br>
+                <br> Por ejemplo, cuando tienes dos arrays y quieres unirlos, JavaScript normalmente trata un array entero como un solo elemento. </br>
+                <br>Por eso, si haces esto: </br>
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    let shoppingCart = [345, 375, 765, 123];
+                    let newItems = [98, 123];
+                    shoppingCart.push(newItems);
+
+                </code></pre>
+            </div>
+
+            <p>
+                el resultado no es:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    [ 345, 375, 765, 123, 93, 123 ]
+                </code></pre>
+            </div>
+
+            <p>
+                sino:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    [ 345, 375, 765, 123, [ 93, 123 ] ]
+                </code></pre>
+            </div>
+
+            <p>
+                Esto se debe a que <code>push()</code> mete el array completo dentro del otro array. JavaScript no entiende cuando pretendes añadir un nuevo array o simplemente quieres añadir algunos elementos más. 
+                Ahí es donde entra en juego el operador <code>spread</code>:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    shoppingCart.push(...newItems); 
+                    console.log(shoppingCart); 
+                    //[345, 375, 765, 123, 98, 123]
+                </code></pre>
+            </div>
+
+            <br><h3>Crear copias de arrays:</h3>
+            <p>
+                Además de combinar arrays, el spread operator también nos permite crear copias sin alterar la variable original. </br>
+                <br> Si quisiéramos introducir otro elemento más a nuestro carrito de compra sin cambiar nuestro array de origen podemos usar <code>slice</code>, o bien el spread operator. 
+                Esto almacenará el elemento nuevo en una variable nueva que crearemos llamada <code>updatedCart:</code>
+
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    const shoppingCart = [345, 375, 765, 123];
+                    const updatedCart = […shoppingCart];
+                    // con slice sería: const updatedCart = shoppingCart.slice();
+                    updatedCart.push(5);
+                   
+                    console.log(updatedCart); // [345, 375, 765, 123, 5]
+                    console.log(shoppingCart); //[345, 375, 765, 123]
+                </code></pre>
+            </div>
+            
+            <br> <h3>Encontrar el valor máximo y mínimo de una lista:</h3>
+            <p>
+                Junto con la biblioteca <code>Math</code> y el spread operator, podemos ser capaces de encontrar el numero más alto o bajo de una lista:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    const orderTotals = [1, 5, 36, 10, 9]
+                     console.log(Math.max(orderTotals)); //Nan 
+                </code></pre>
+            </div>
+
+            <p> >	Este resultado se debe a que solo estamos pasando un argumento, un array. 
+                No es un numero para la función <code>Math</code>. Si hacemos un spread operator obtenemos el valor correcto:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    console.log(Math.max(...orderTotals)); //36
+                </code></pre>
+            </div>
+
+            <p>
+                Al añadir el operador JavaScript toma todos los elementos de la colección, los distribuye y los convierte en conjuntos independientes. 
+                Así, ya no pasamos un único argumento de función a nuestro método <code>max</code>, sino seis enteros.
+            </p>
+
+            <br> <h3> Spread operator con objetos: </h3>
+            <p>
+                Veamos como gracias al operador podemos separar información de varios objetos:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    const {starter, closer, ...relievers} = {
+                        starter: "Verlander",
+                        closer: "Giles",
+                        relief_1: "Norton",
+                        relief_2: "Gregerson"
+                    }
+
+                    console.log(starter); // Verlander
+                    console.log(closer); // Giles 
+                    console.log(relievers); // { relief_1: 'Norton', relief_2: 'Gregerson' }
+                </code></pre>
+            </div>
+
+            <p>
+                JavaScript extrae ciertas propiedades específicas (starter y closer) y mete todo lo demás dentro de otro objeto (relievers). </br>
+                <br> Eso es útil cuando no sabes cuántas propiedades adicionales existirán. 
+                En aplicaciones reales esto sucede bastante con respuestas de APIs. </br>
+                
+                <br> Si os interesa ampliar información sobre el spread operator, mirad este <a href="https://youtu.be/gFvWNjVy-wc " target="_blank">vídeo</a> 
+            </p>
+
+        </div>
+    </div>
+
+    <div id="q6" class="bloque">
+        <h2 class="titulo">¿Qué es la programación orientada a objetos?</h2>
+        <div class="respuesta">
+            <img src="https://danielrodev.com/wp-content/uploads/2024/10/poo-768x576.jpg" width="550" height="400" alt="POO">
+
+            <p>
+                POO son las siglas de <b>'programación orientada a objetos'</b>. Es un modelo de programación informática que organiza el diseño de software en torno a datos u objetos, 
+                en lugar de funciones y lógica. 
+                Durante muchos años, JavaScript no tenía una opción para incorporar procedimientos orientados a objetos en la aplicación. Por lo tanto, se han creado todo tipo de soluciones alternativas. </br>
+
+                <br> La POO se basa en el concepto de <b>clases y objetos</b>: Para comprender las clases funciona muy bien la analogía de un plano de una casa. 
+                Una <b>clase</b> sería algo así como un plano abstracto que define una estructura. 
+                Es muy importante comprender que una clase no solo guarda datos, también guarda comportamiento. </br>
+                
+                <br> Un objeto es una <b>instancia</b> de una clase, es decir, una realización concreta del plano que hemos mencionado, con valores específicos a los que llamamos atributos. 
+
+                Estos son todas las cosas con identidad propia y se pueden relacionar entre si. También tienen responsabilidades (funciones, métodos) que deben cumplir. </br>
+                <br> En el momento de la <b>instanciación</b> debemos entender que una clase por sí sola no hace nada, por lo que debemos indicarle a la clase que quiere crear algo que se ajuste a sus planos. 
+                Volviendo al ejemplo de la casa, la instanciación es como construirla. consideremos una clase llamada "Ordenador". </br>
+               
+                <br> La clase define <b>atributos</b> como el color, la marca o la capacidad de memoria. Un objeto de tipo "Ordenador" (por ejemplo, miOrdenador) tendría valores específicos para estos atributos.
+
+            </p>
+
+            <div style="display: flex; justify-content: center;">
+              <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*H_8txmEYJaoL_sa-.jpg" alt="esquemaClase"></br>  
+            </div>
+            
+
+
+            <br> <h3> Los 4 pilares esenciales de la Programación Orientada a Objetos son:</h3> </br>
+        
+            <li><b>Encapsulación</b> 
+                <p>
+                    El encapsulamiento permite limitar el acceso a los datos e información de los objetos, protegiéndolos y ocultando detalle de los mismos datos.
+                    Voy a hablaros de dos técnicas para implementar encapsulamiento en JavaScript:
+                    
+                    <h5>Propiedades privadas con símbolos:</h5>
+                
+                    Los símbolos (introducidos en ES6) permiten definir identificadores únicos que no pueden ser accedidos accidentalmente por otros objetos. 
+                     Estos símbolos se pueden usar para crear propiedades privadas en un objeto o clase. </br>
+                
+                    <div class="codigo">
+                        <pre><code>
+                            const edadSimbolo = Symbol("edad");
+                            class Persona {
+                                constructor(nombre) {
+                                    this.nombre = nombre;
+                                    this[edadSimbolo] = 30; // Propiedad privada usando símbolo
+                                }
+
+                                getEdad() {
+                                    return this[edadSimbolo]; // Acceso mediante método público
+                                }
+                            }
+
+                            const maria = new Persona("Maria");
+                            console.log(maria.getEdad()); // 30
+                        </code></pre>
+                    </div>
+
+                    <h5>Campos Privados con Clases y el Hash #:</h5>
+                    JavaScript con ES2020 introdujo una forma más estandarizada para definir campos provados
+                    mediante el uso del símbolo <code>#</code>. En este ejemplo veremos como el <code>#</code> convierte la propiedad en invisible desde fuera, solo existe la propiedad <code>#contenido</code>
+                    dentro de la clase <code>Caja</code>. 
+
+                    <div class="codigo">
+                        <pre><code>
+                                class Caja {
+                                    #contenido;// Campo privado
+
+                                    constructor(valor) {
+                                        this.#contenido = valor;
+                                    }
+
+                                    verContenido() {
+                                        return this.#contenido;
+                                    }
+                                }
+
+                                const caja = new Caja("secreto");
+                                
+                                console.log(caja.verContenido()); // secreto
+                                console.log(caja.#contenido); // Nos daría error
+                        </code></pre>
+                    </div>
+                </p>
+
+            </li>
+
+            <li> <b>Abstracción</b>
+                <p>
+                    La abstracción es el proceso de simplificar un sistema complejo al enfocarse solo en las características relevantes y ocultar detalles innecesarios. 
+                    En la POO, esto significa que podemos trabajar con objetos sin tener que conocer todos los detalles internos.
+                    <br> Veamos, por ejemplo, una coche arrancando:
+                </p>
+
+                <div class="codigo">
+                    <pre><code>
+                        class Coche {
+                            arrancar() {
+                                console.log("El coche arranca");
+                                this.encenderMotor();
+                            }
+
+                            encenderMotor() {
+                                console.log("Motor en marcha...");
+                            }
+                        }
+
+                        const miCoche = new Coche();
+                        miCoche.arrancar(); 
+
+                        // El coche arranca
+                        // Motor en marcha...
+                    </code></pre>
+                </div>
+
+                <p>
+                    La abstracción está en que el método interno <code>arrancar()</code> agrupa varias acciones internas
+                    pero no debemos pensar en cada caso.
+                </p>
+            </li>
+
+
+            <li> <b>Herencia</b>
+                <p>
+                    La herencia es una característica que permite crear nuevas clases basadas en clases existentes.
+                    Esta relación entre clases se conoce como relación padre-hijo. Esto se debe a que las clases (o tipos)
+                    tienen características de las que heredan, así como en el sentido biológico. </br>
+
+                    <br>La forma más habitual de identificar que tenemos un caso de herencia entre clases es 
+                    detectar que comparten código común y queremos evitarnos copiarlo. En la clase hija se utiliza la 
+                    palabra clave <code>extends</code> seguida de la clase que va a heredar. </br>
+
+                    <br> Por ejemplo, si tenemos unas formas geométricas y queremos darles características como qué tipo concreto
+                    de formas son, lo haríamos de la siguiente manera utilizando la herencia:
+
+                </p>
+
+                <div class="codigo">
+                    <pre><code>
+                        // Clase padre
+                        class Forma {
+                            constructor() {
+                                console.log("Soy una forma geométrica.");
+                            }
+                        }
+
+                        // Clase hija
+                        class Cuadrado extends Forma {
+                            constructor() {
+                                super();
+                                console.log("Soy un cuadrado.");
+                            }
+                        }
+                    </code></pre>
+                </div>
+
+                <p>
+                    Aquí la clase hija extiende de su clase padre, por lo que <code>Cuadrado</code> obtiene cualidades
+                    de la clase <code>Forma</code> más sus propios elementos, como por ejemplo la palabra clave <code>super()</code> (que hace referencia
+                    a la clase padre). Vamos a instanciar y comprobarlo:
+                </p>
+
+                <div class="codigo">
+                    <pre><code>
+                        const c1 = new Cuadrado();
+                        // Soy una forma geométrica.
+                        // Soy un cuadrado.
+                    </code></pre>
+                </div>
+
+                <p>
+                    Observa que al crear la instancia c1 a partir de la clase <code>Cuadrado</code>, se ha ejecutado el constructor de <code>Cuadrado</code>, el cuál tiene una llamada a <code>super()</code>. 
+                </p>
+            </li>
+
+            <li> <b>Polimorfismo</b>
+                <p>
+                    Para entender el polimorfismo, es necesario haber repasado el concepto de la herencia y la sobrescritura de métodos .
+                    
+                    El polimorfismo es, esencialmente, mandar a llamar métodos pero que se comporten de diferente manera dependiendo de la clase en la que estén.
+                    Si por ejemplo, pusiéramos a caminar una persona y un perro, podemos determinar que uno lo hace a dos patas
+                    y el otro a cuatro. Somos capaces de crear esas clases completamente diferentes pero el método que las relaciona es el mismo. A su vez,
+                    ese mismo método se comporta de forma diferente. Veámoslo más a fondo:
+                </p>
+
+                <div class="codigo">
+                    <pre><code>
+                        class Persona {
+                            caminar() {
+                                console.log("La persona camina sobre dos piernas");
+                            }
+                        }
+
+                        class Perro {
+                            caminar() {
+                                console.log("El perro camina sobre cuatro patas");
+                            }
+                        }
+
+                        const humano = new Persona();
+                        const perro = new Perro();
+
+                        humano.caminar();
+                        perro.caminar();
+                    </code></pre>
+                </div>
+                <p>
+                    Entenderlo es sencillo, la clave está en que el objeto (<code>objeto.caminar();</code>) funciona tanto para <code>humano.caminar()</code>
+                    como para <code>perro.caminar();</code>, pero cada uno responde de forma diferente según su naturaleza.
+                </p>
+            </li>
+
+        
+
+            <h3>Métodos en JS:</h3>
+            <p>
+                En Javascript, hablamos de métodos cuando nos referimos a funciones que existen en el interior de una clase. Se utilizan para englobar comportamientos o funcionalidades relacionadas en conjunto con la clase y mediante las cuales podemos segmentar y separar en bloques de código. 
+                Determinan a su vez como va a responder el objeto cuando recibe un mensaje. Cuando trabajas con Programación Orientada a Objetos en JavaScript usando class, hay dos tipos de métodos que debes distinguir muy bien: <b>métodos de instancia y métodos estáticos</b>. 
+                La diferencia clave está en dónde viven y cómo se usan.
+            </p>
+
+            <li> Métodos de instancia:
+                <p>
+                    Los métodos de instancia en JavaScript operan sobre objetos específicos creados con <code>new</code> y acceden a sus propiedades. 
+                    Estos han sido creados a partir de una clase y necesitan una instancia para ejecutarse. Además, usan <code>this</code> para acceder a datos del objeto. 
+                    <br> Veamos un ejemplo sencillo:
+                </p>
+            
+
+                <div class="codigo">
+                    <pre><code>
+                        class Animal {
+                            constructor(nombre) {
+                                this.nombre = nombre;
+                            }
+                        
+                            hablar() {
+                                console.log(`Este ${this.nombre} no deja de molestar`);
+                            }
+                        }
+
+                    const perro = new Animal("Perro");
+
+                    perro.hablar(); // Este Perro no deja de molestar
+                    </code></pre>
+                </div>
+
+                <p>
+                    Aquí vemos que Animal es la clase, perro es una instancia (un objeto creado a partir de esa clase) y <code>hablar</code> es un método de instancia. 
+                    Cuando hacemos <code>perro.hablar();</code> el método accede a <code>this.nombre</code>, que es “Perro”.
+                </p>
+            </li>
+
+            <li> Métodos estáticos 
+                <p>
+                    Los métodos estáticos son aquellos que son llamados sin instanciar su clase. Se definen utilizando la palabra clave <code>static</code> y no pueden acceder al <code>this</code> de una instancia 
+                    porque se llaman directamente desde la clase, sin necesidad de crear un objeto con <code>new</code>. </br>
+                    <br> Una de las maneras más fáciles de entender qué son los métodos estáticos es con un ejemplo. </br>
+                    <br> Haremos un caso más complejo, una función que evaluará si el tipo de instructor es profesor o asistente accediendo directamente al instructor mediante metodología estática:
+                </p>
+            
+
+                <div class="codigo">
+                    <pre><code>
+                        static canTeach(instructor) {
+                            return(instructor.role === "classroom");
+                        }
+
+                        let jon = new Instructor ({ "name". "Jon"});
+                        console.log(
+                            `${jon.name} can teach: ${Instructor.canTeach(jon)}`
+                        );
+                        
+                        let alice = new Instructor ({ "name". "Alice", "role" : "classroom" });
+                        
+                        console.log(
+                            `${alice.name} can teach: ${Instructor.canTeach(alice)}`
+                        );
+                    </code></pre>
+                </div>
+
+                <p>
+                    Aquí <code>canTeach</code> funciona como una utilidad relacionada con usuarios, no necesita pertenecer a Jon específicamente. 
+                    Ahora algo MUY importante se basa en el principio de <b>responsabilidad única</b>. 
+                    Esto significa que una clase no debería hacer demasiadas cosas distintas. Por ejemplo, si tienes:
+
+                </p>
+
+                <div class="codigo">
+                    <pre><code>
+                        class User {}
+                    </code></pre>
+                </div>
+
+                <p>
+                    Sería raro meter dentro:
+                </p>
+
+                <div class="codigo">
+                    <pre><code>
+                        static calculateTaxes() {}
+                    </code></pre>
+                </div>
+
+                <p>
+                    Porque calcular impuestos no tiene relación directa con usuarios. Eso debería ir en otra clase o módulo.
+                    Por este motivo, cuando uses static, primero es necesario pensar: 
+                    “¿Este método realmente pertenece aquí?” Porque muchas veces los principiantes meten demasiadas funciones estáticas. </br>
+                    <br> Finalmente, una forma sencilla de recordarlo es esta:
+
+                </p>
+            </li>
+
+            <p>
+                Método de instancia:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    objeto.metodo()
+                </code></pre>
+            </div>
+
+            <p>
+                Método estático:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    Clase.metodo()
+                </code></pre>
+            </div>            
+
+            <p>
+                En definitiva, uno actúa DESDE el objeto, mientras que el otro actúa SOBRE el objeto. 
+                Este <a href="https://youtu.be/4cBBPQsBNqY " target="_blank">video</a> explica cómo definir y utilizar métodos y propiedades estáticas en clases de JavaScript. </br>
+                
+                <br> Este otro <a href="https://youtu.be/YuUGoeOxRxk" target="_blank">vídeo</a>, amplía la información ya vista sobre POO. 
+            </p>
+        </div>
+    </div>
+
+    <div id="q7" class="bloque">
+        <h2 class="titulo">¿Qué es una promesa en JS?</h2>
+        <div class="respuesta">
+            <img src="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/promises.png" alt="promises">
+            <p>
+                Las promises existen para resolver uno de los problemas más importantes en JavaScript: trabajar con tareas que tardan tiempo en completarse.
+                
+                Sin promises, cuando una aplicación necesitaba datos externos, la interfaz podía quedarse “congelada” esperando una respuesta. 
+                Si una API tardaba demasiado, el usuario veía una pantalla cargando sin saber qué estaba pasando. Las promises permiten evitar eso porque JavaScript puede 
+                continuar ejecutando el resto del programa mientras espera la respuesta. </br>
+
+                <br> Una de las razones más comunes por las que la gente prefiere usar JavaScript es su <b>naturaleza asíncrona</b>.</br> 
+                Esto significa que se pueden realizar tareas como llamar a servicios externos y APIs, la lectura de un archivo y elegir qué elementos de la 
+                página o aplicación se cargarán de inmediato y cuáles tardarán un poco más. </br> 
+                
+                <br> Por eso, las promesas son fundamentales para comprender el desarrollo en JavaScript, ya que se centran específicamente en la experiencia del usuario.
+                Por lo tanto, la idea principal de una promise es muy simple: representa un valor que todavía no existe, pero que existirá en el futuro. 
+                
+                Es una tarea que puede salir bien o puede fallar, por eso una <code>promise</code> siempre tiene dos posibles resultados:
+
+                </p>
+                
+            <li>
+                <code>resolve</code>: Significa que todo salió bien
+            </li>
+                    
+            <li>
+                <code>reject</code>: Significa que ocurrió un error
+            </li> 
+            
+            
+            <p>
+                La forma en que creas una promesa es diciendo <code>new Promise</code>. 
+                Estamos creando una nueva instancia de esta promesa y la estamos almacenando en nuestra variable. 
+                Además debemos incorporar los argumentos <code>resolve</code> y <code>reject</code>:
+            </p> 
+
+            <div class="codigo">
+                <pre><code>
+                    const myPromise = new Promise((resolve, reject) => {
+                        ...
+                    });
+
+                </code></pre>
+            </div>
+
+            <li>
+                Aquí estás creando una nueva promise. 
+                La función recibe automáticamente dos parámetros resolve y reject
+            </li>
+
+            <li>
+                No son nombres obligatorios, pero son la convención estándar.
+            </li>
+
+            <p>
+                Vamos a realizar otro ejemplo de un hello world pero para que tenga algo diferente, será un 'sleepy greeting' y tardará unos dos segundos en ejecutarse. 
+                Es un proceso algo largo así que dividiremos esta función por bloques y luego dejaré el código completo.
+                Para definir los segundos que tardará nuestra función vamos utilizar <code>setTimeout</code>:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    const sleepyGreeting = new Promise((resolve, reject) => {
+
+                        setTimeout(() => {
+                            resolve('Hello...');
+                        }, 2000);
+                    });
+                </code></pre>
+            </div>
+
+            <p>
+                Ahora vamos a escribir la parte de la promesa que considera un fallo, es decir, el <code>reject</code>.
+                En caso de fallar devolvería un error: Too sleepy…
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                      ...
+                        setTimeout(() => {
+                            reject(Error('Too sleepy...'));
+                        }, 2000);
+
+                        });
+                </code></pre>
+            </div>
+
+            <p>
+                Por último, para llamar a la función en caso de promesas, conviene ponerlas en varias líneas debido a su complejidad. Podemos 
+                utilizar <code>sleepyGreeting</code>, y por último los conceptos de <code>.then()</code> y <code>.catch()</code>:
+
+                <li>
+                    <code>.then()</code> maneja el caso exitoso
+                </li>
+
+                <li>
+                    <code>.catch()</code> maneja el error, hablando directamente con <code>reject</code>
+                </li>
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    sleepyGreeting
+                    .then(data => {
+                        console.log(data);
+                    })
+                    .catch(error => {
+                        console.error(error);
+                    });
+                </code></pre>
+            </div>
+
+            <p>
+                En este caso nos saldrá el caso resolve porque simplemente estamos llamando a la función, pero en un escenario 
+                real de recuperar datos de APIs, si nos sale error, la consola nos diría object error []. </br>
+                <br> En resumen, una promesa nos permite realizar llamadas a API externas y ejecutar prácticamente cualquier tarea que no requiera una ejecución inmediata. 
+                El uso de herramientas como las promesas es fundamental para garantizar que un proceso se desarrolle de la manera más fluida posible pensando en tanto su acierto como su error, ya que una API puede caerse, internet puede fallar, el usuario puede perder la conexión, etc. </br>
+
+                <br> Aquí os dejo la promesa completa:
+
+                <div class="codigo">
+                    <pre><code>
+                        const sleepyGreeting = new Promise((resolve, reject) => {
+
+                        setTimeout(() => {
+                            resolve('Hello...');
+                        }, 2000);
+                        
+                        setTimeout(() => {
+                            reject(Error('Too sleepy...'));
+                        }, 2000);
+                        });
+
+                        sleepyGreeting
+                        .then(data => {
+                        console.log(data);
+                        })
+
+                        .catch(error => {
+                        console.error(error);
+                        
+                        });
+
+                        // Hello... (tras 2 segundos)
+
+                    </code></pre> </br>
+                </div>
+
+               <p>
+                Si os interesa seguir aprendiendo sobre el uso de <code>promise</code>, 
+                considerad leer este <a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise" target="_blank">sitio web</a>
+                </p> 
+            </p>
+
+        </div>
+    </div>
+
+    <div id="q8" class="bloque">
+        <h2 class="titulo">¿Qué hacen async y await?</h2>
+        <div class="respuesta">
+            <img src="https://miro.medium.com/max/1200/1*-Df9yN_vV0VLtfj6uPElqQ.png" height="400" width="750" alt="asyncAwait">
+            <p>
+                Las palabras clave <code>async</code> y <code>await</code> permiten escribir comportamientos asíncronos basados en promesas de una manera más limpia, evitando la necesidad de configurar explícitamente las cadenas de promesas. Antes de las promises, el programador entraba en un estado conocido como el 
+                <b>callback hell</b> debido a que todas las tareas tardaban tiempo en responder. JavaScript anteriormente usaba muchos  <b>callbacks</b>, que son simplemente una función que se ejecuta después 
+                de que otra tarea termina. </br>
+
+                <br> Entonces aparecieron <code>async</code> y <code>await</code>, los cuales permieron escribir código asíncrono como si fuera código secuencial y normal. Eso hace que el código sea más limpio,  
+                más fácil de leer y mantener. </br>
+                </br> Con <code>async</code> se declaran funciones y, dentro de esas funciones, se puede usar <code>await</code> para esperar a que una promesa se cumpla. </br>
+            
+                 <br><code>async</code> puede ser ubicada delante de una función como aquí, y esta siempre devolverá una promesa:
+            </p>
+           
+           <div class="codigo">
+            <pre> <code>
+                async function f() {
+                    return 1;
+                }
+            </code></pre>
+           </div>
+
+           <p>
+            En el caso de <code>await</code>, esta funciona <b>SOLAMENTE</b> dentro de funciones <code>async</code>.
+            Hace que JavaScript espere hasta que la promesa responda y devuelve su resultado. Es posible que obtengamos 
+            este error si olvidamos poner async antes de una función:
+           </p>
+
+           <div class="codigo">
+            <pre><code>
+                function f() {
+                let promise = Promise.resolve(1);
+                let result = await promise; 
+                }
+
+                // Syntax error: Await is only valid in async functions, async generators and modules
+            </code></pre>
+           </div> </br>
+
+           <p>
+            Las funciones asíncronas son pacientes con las promesas. Hasta que no se resuelve una promesa, no salta la siguiente. Vamos a explicarlo con una idea muy simple: 
+            Tienes un gato que tarda un poco en maullar, y quieres “esperar” a que lo haga antes de continuar. 
+           </p>
+
+            <div class="codigo">
+                <pre><code>
+
+                    const esperarMaullido = () => {
+                        return new Promise((resolve) => {
+                            setTimeout(() => {
+                                resolve("Miau");
+                            }, 4000);
+                        });
+                    };
+
+                    const mostrarMaullido = (sonido) => {
+                        console.log(`El gato dice: ${sonido}`);
+                    };
+
+                    function escucharGato() {
+                        const sonidoPromesa = esperarMaullido();
+                        mostrarMaullido(sonidoPromesa);
+                    };
+
+                    escucharGato(); 
+                </code></pre>
+            </div>
+
+            <p>
+                Aquí tenemos un problema, ya que la consola nos devolverá algo como: <code>El gato dice: [object Promise]</code>. </br>
+               <br> Esto se debe a que el programa tarda un poco en recibir la información al darle la orden mientras que imprimirlo es instantáneo, 
+                lo cual crea un objeto que aún no se ha cumplido. </br>
+
+                <br> Si usáramos async y await, haríamos que el programa esperase a que se cumpliese la orden:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    const esperarMaullido = () => {
+                        return new Promise((resolve) => {
+                            setTimeout(() => {
+                                resolve("Miau");
+                            }, 4000);
+                        });
+                    };
+
+                    const mostrarMaullido = (sonido) => {
+                        console.log(`El gato dice: ${sonido}`);
+                    };
+
+                    async function escucharGato() {
+                        const sonidoPromesa = await esperarMaullido();
+                        mostrarMaullido(sonidoPromesa);
+                    };
+
+                    escucharGato(); // El gato dice: Miau
+
+                </code></pre>
+            </div>
+            
+            <p>
+                Aquí, gracias a <code>await</code>, obtenemos el valor real de la promesa.
+            </p>
+
+
+            <h3>Promesas con fetch </h3>
+            <p>
+                En caso de querer consumir varias promesas de forma encadenada, JavaScript nos da la posibilidad de manejarlas mediante la función <code>fetch</code>.
+                Esta es una función nativa de JavaScript que se utiliza para hacer peticiones HTTP, normalmente a servidores o APIs. 
+                Es la forma moderna de pedir datos desde el navegador (por ejemplo, traer información de una API) y nos devuelve una promesa.
+
+                Cuando se resuelve, nos da un objeto <code>Response</code>.
+                
+                La forma de realizar una petición es muy sencilla, se trata de llamar 
+                a <code>fetch</code> y pasarle por parámetro la URL de la petición a realizar entre paréntesis. </br>
+                <br> NO hace falta añadirle <code>promise</code> porque el <code>fetch</code> ya la implementa. De todas formas, 
+                para saber que se trata de una promise nombraremos a la variable así:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    const promise = fetch("https://pokeapi.co/api/v2/pokemon/ditto");
+
+                    promise.then(function(response) {
+                        /* ... */
+                    });
+                </code></pre>
+            </div>
+
+            <p>
+                <code>fetch()</code> devolverá una promesa en caso de recibir una respuesta y será rechazada
+                en caso de fallo en algún momento de la petición. Amos casos debemos declararlos. </br>
+            
+                <br> Vamos a hacer ahora una petición GET para recuperar datos de un servidor y ver dónde se sitúa <code>fetch()</code>
+            </p> 
+            
+
+            <div class="codigo">
+                <pre><code>
+                    fetch("https://pokeapi.co/api/v2/pokemon-species/ditto/")
+                        .then((response) => response.json())
+                        .then((data) => console.log(data));
+                </code></pre>
+            </div>
+
+            <p>
+                Aquí estamos haciendo una petición a PokéAPI para que nos dé información sobre el pokémon Ditto.
+                Cuando esta promesa se resuelva, obtenemos un objeto tipo <code>response</code>, con toda la información correspondiente.
+                <COde>response</COde> también nos permite transformarlo en un JSON para que los datos sean utilizables en JavaScript. Por último, si el primer 
+                <code>.then</code> se resuelve, vamos a obtener los datos. </br>
+
+                <br> Ahora mismo manejamos únicamente el caso correcto, pero si por ejemplo, colocásemos una URL de forma incorrecta, se cayese internet
+                o un servidor no respondiese, deberíamos manejar este error con <code>.catch()</code>:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    fetch("https://pokeapi.co/api/v2/pokemon-species/ditto/")
+                        .then((response) => response.json())
+                        .then((data) => console.log(data)); 
+                        .catch((error) => console.error(error));               
+                </code></pre>
+            </div>
+
+            <br><li>
+                <code>fetch </code> con <code>async</code> y <code>await</code>:</h4>
+            </li>
+            
+            <p>
+                Para que nuestro código sea más limpio, legible y fácil de mantener podemos utilizar <code>async</code>
+                y <code>await</code>. Vamos a crear una función llamada <code>getPokemon</code> y seguir con el ejemplo del GET:
+            </p>
+
+            <div class="codigo">
+                <pre><code>
+                    async function getPokemon() {
+                        try{
+                            const response = await fetch("https://pokeapi.co/api/v2/pokemon-species/ditto/")
+                            const data = await response.json();
+                            console.log(data);
+                        } catch (error) {
+                            console.error(error);
+                        }
+                    }
+
+                    getPokemon()
+                </code></pre>
+            </div>
+
+            <p>
+                En esta función, repetimos el proceso anterior, solo que añadimos el bloque <code>try/catch</code> para manejar posibles errores, como fallos de conexión o problemas en la petición.
+                El código dentro de <code>try</code> es el que JavaScript intentará ejecutar normalmente. Si ocurre algún problema, la ejecución se detiene y el error pasa
+                automáticamente al bloque <code>catch</code>.
+            </p>
+
+            <p>
+                Si os interesa aprender más sobre programación asíncrona y Fetch, no dudéis en
+                ver este <a href="https://youtu.be/IMwQoDicH-8" target="_blank">vídeo</a>.
+            </p>
+
+            <img src="https://vignette.wikia.nocookie.net/pokemon/images/9/9c/Ditto_2.png/revision/latest?cb=20150804030742"  height="250" width="300" alt="ditto">
+        </div>
+    </div>
+
+    <div id="q9" class="bloque">
+        <h2 class="titulo">Ejercicio práctico</h2>
+        <div class="respuesta">
+            <li>
+                //Cree un bucle for en JS que imprima cada nombre en esta lista.
+            </li>
+            
+            
+            <div class="codigo">
+                <pre><code>
+                    const miLista = [
+                        "velma", 
+                        "exploradora", 
+                        "jane", 
+                        "john", 
+                        "harry"
+                    ];
+
+                    for (let i = 0;i < miLista.length; i++) {
+                        console.log(miLista[i]);
+                    }
+                </code></pre>
+            </div>
+
+            
+            
+            <li>
+                //Cree un bucle while que recorra la misma lista y también imprima los nombres. 
+                Nota: Recuerda crear un contador para que el ciclo no sea infinito.
+            </li>
+            
+            <div class="codigo">
+                <pre><code>
+                    let i = 0;
+                    while(i < miLista.length) {
+                        console.log(miLista[i]);
+                        i++;
+                    }
+                </code></pre>
+            </div>
+
+
+            <li>
+                //Cree una función de flecha que devuelva "Hola mundo".
+            </li>
+            <div class="codigo">
+                <pre><code>
+                    const greeting = () => {console.log("Hola mundo!");}
+                    greeting();
+                </code></pre>
+            </div>           
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const titulos = document.querySelectorAll(".titulo");
+
+titulos.forEach((titulo) => {
+
+    titulo.addEventListener("click", () => {
+
+        const respuesta = titulo.nextElementSibling;
+
+        if (respuesta.style.display === "block") {
+            respuesta.style.display = "none";
+        } else {
+            respuesta.style.display = "block";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
